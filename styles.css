@@ -55,3 +55,22 @@ button {
     from { background-color: light-dark(yellow, purple); }
     to { background-color: inherit; }
 }
+
+
+/* for typst HTML exports */
+[role="doc-biblioref"] {
+   vertical-align: super;
+  font-size: 0.75em;
+  line-height: 0; /* Prevents extra spacing between lines of text */
+  text-decoration: none;
+  padding: 0 0px;
+}
+
+blockquote, blockquote + p {
+  background-color: light-dark(lightgray, darkgray);
+  margin: 0 0;
+  padding: 10px
+}
+blockquote + p {
+  margin-bottom: 20px
+}

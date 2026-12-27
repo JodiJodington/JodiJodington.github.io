@@ -1,0 +1,119 @@
+w3techs-flash-updates:
+  type: "article"
+  url: "https://w3techs.com/blog/category/cp-flash"
+  author: "Sam Soltano"
+  parent:
+    title: "W3Techs - World Wide Web Technology Surveys"
+    parent:
+      title: "QSuccess"
+
+aftereffects-history:
+  type: "article"
+  title: "After Effects Feature History"
+  url: "https://adobedocs.github.io/after-effects-feature-history/"
+
+ftc-adobe-aldus:
+  type: case
+  title:
+    value: In re Adobe Systems Inc.
+    verbatim: true
+  author: Federal Trade Commission
+  date: 1994-10-18
+  serial-number: Docket No. C-3536
+  page-range: 940-949
+  url: "https://www.ftc.gov/sites/default/files/documents/commission_decision_volumes/volume-118/ftc_volume_decision_118_july_-_december_1994pages_930-1029.pdf"
+  parent:
+    title:
+      value: F.T.C.
+      verbatim: true
+    volume: 118
+
+flash-version-history:
+  type: "article"
+  title: "Adobe Flash Player"
+  url: "https://en.wikipedia.org/w/index.php?title=Adobe_Flash_Player&oldid=1391161967"
+  parent:
+    title: "Wikipedia: The Free Encyclopedia"
+    parent:
+      title: "Wikimedia Foundation, Inc"
+
+burger:
+  type: "article"
+  title: "Reiter v. Sonotone Corp"
+  url: "https://tile.loc.gov/storage-services/service/ll/usrep/usrep442/usrep442330/usrep442330.pdf"
+
+uk-approving-merger:
+  type: "article"
+  title: 
+    value: "Anticipated acquisition by Adobe Systems, incorporated of Macromedia, inc."
+    verbatim: true
+  author: "Office of Fair Trading"
+  url: "https://assets.publishing.service.gov.uk/media/555de437e5274a7084000110/adobe.pdf"
+
+uk-approving-merger-facebook:
+  type: "article"
+  title:
+    value: "Anticipated acquisition by Facebook Inc of Instagram Inc"
+    verbatim: true
+  author: "Office of Fair Trading"
+  url: "https://assets.publishing.service.gov.uk/media/555de2e5ed915d7ae200003b/facebook.pdf"
+
+adobe-ten-year-void:
+  type: "article"
+  title: "Announced Actions for March 15, 1996"
+  author: "Federal Trade Commission"
+  url: "https://www.ftc.gov/news-events/news/press-releases/1996/03/announced-actions-march-15-1996"
+
+yahoo-bob:
+  type: "article"
+  title: "Apple engineer reveals the real reason Steve Jobs didn’t allow Flash on the iPhone"
+  author: "Yoni Heisler"
+  url: "https://www.yahoo.com/news/apple-engineer-reveals-real-reason-steve-jobs-didn-202507266.html"
+
+silicon-adobe:
+  type: "article"
+  title: "Firms to optimize Adobe Flash for ARM-based devices"
+  author: "Dylan McGrath"
+  url: "https://www.eetimes.com/firms-to-optimize-adobe-flash-for-arm-based-devices/"
+
+extreme-tech:
+  type: "article"
+  title: "Why Flash failed on Android, and what it means for Adobe"
+  author: "Ryan Whitwam"
+  url: "https://www.extremetech.com/computing/134551-why-flash-failed-on-android-and-what-it-means-for-adobe"
+
+android-police:
+  type: "article"
+  title: "Critical Security Vulnerability In Flash For Android (And Every Other OS) - In Other News: Sky Still Blue, Grass Still Green"
+  author: "David Ruddock"
+  comment: "I think the name of this article is more evidence than the contents of the article itself"
+  url: "https://www.androidpolice.com/2010/09/14/critical-security-vulnerability-in-flash-for-android-and-every-other-os-in-other-news-sky-still-blue-grass-still-green/"
+
+phone-arena:
+  type: "article"
+  title: "Apple tested Adobe Flash on the iPhone but the results were miserable"
+  author: "Alan Friedman"
+  url: "https://www.phonearena.com/news/apple-tested-flash-on-ios_id131774"
+
+statista-websites-using-flash:
+  type: "article"
+  name: "The End of the Flash Era"
+  url: "https://www.statista.com/chart/3796/websites-using-flash/"
+  author: "Felix Richter"
+  parent:
+    name: "Statista"
+
+true-aggregate-consumer-welfare:
+  type: "article"
+  name: "Question: What Is the Real and Proper Antitrust Welfare Standard? Answer: The True Consumer Welfare Standard"
+  author: "Steven C. Salop"
+  parent:
+    name: "Loyola Consumer Law Review"
+    volume: 22
+    issue: 3
+
+rip-freehand:
+  type: "article"
+  name: "R.I.P. FreeHand"
+  author: "Andy Finnell"
+  url: "https://losingfight.com/blog/2007/05/17/rip-freehand/"

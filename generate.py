@@ -2,6 +2,7 @@ from pathlib import Path
 import textwrap
 from PIL import Image, ImageDraw, ImageFont
 import shutil
+import subprocess
 
 def main():
     if Path("out/").exists():
@@ -30,12 +31,15 @@ def main():
         blogs_html.write(prepareHeaderForFile("blogs.html", "Blogs List"))
         blogs_html.write("<ul>")
         for blog in BLOGS:
-            with open(f"out/{blog[0]}", "w") as new:
-                with open(f"{blog[0]}", "r") as old:
-                    new.write(prepareHeaderForFile(blog[0], blog[1]))
+            old_path = blog[0]
+            if blog[0].endswith(".typ"):
+                old_path = typstToHtml(blog[0])
+            with open(f"out/blogs/{Path(old_path).name}", "w") as new:
+                with open(old_path, "r") as old:
+                    new.write(prepareHeaderForFile(old_path, blog[1]))
                     new.write(old.read())
                     new.write(tail)
-                    blogs_html.write(f"<li> <a href='{blog[0]}'>{blog[1]}</a> </li>")
+                    blogs_html.write(f"<li> <a href='blogs/{Path(old_path).name}'>{blog[1]}</a> </li>")
         blogs_html.write("</ul>")
         blogs_html.write(tail)
 
@@ -48,12 +52,18 @@ def prepareHeaderForFile(file, title):
 
 def getImageUrlForFile(file, text):
     path = f"images/{file}.png"
-    if Path(f"cache/{file}.png").exists():
-        shutil.copy(f"cache/{file}.png", f"out/{path}")
+    cache_path = f"cache/{file}.png"
+    out_path = f"out/{path}"
+
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
+
+    if Path(cache_path).exists():
+        shutil.copy(cache_path, f"out/{path}")
     else:
         img = generateImageWithText(text)
-        img.save(f"cache/{file}.png")
-        img.save(f"out/{path}")
+        img.save(cache_path)
+        img.save(out_path)
     return f"{BASE_URL}/{path}"
 
 def generateImageWithText(text):
@@ -64,7 +74,14 @@ def generateImageWithText(text):
     draw.multiline_text((img.width // 2, img.height // 2), wrapped_text, font=font, fill=(255, 255, 255), anchor="mm")
     return img
 
-BLOGS = [('blogs/nietzsche_antichrist_57.html', "An Interesting Aphorism from Nietzsche's The Antichrist")]
+def typstToHtml(typst_file):
+    out = f"cache/{typst_file.replace(".typ", ".html")}"
+    if subprocess.run(["typst", "compile", "--features", "html", "--format", "html", typst_file, out]).returncode != 0:
+        print("failed to run typst")
+    return out
+
+BLOGS = [('blogs/nietzsche_antichrist_57.html', "An Interesting Aphorism from Nietzsche's The Antichrist"),
+         ('blogs/hbomb.typ', 'Thoughts on The New Hbomberguy Adobe Video')]
 BASE_URL = "https://JodiJodington.github.io"
 
 if __name__ == "__main__":
