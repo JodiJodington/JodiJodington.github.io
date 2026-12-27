@@ -3,6 +3,7 @@ import textwrap
 from PIL import Image, ImageDraw, ImageFont
 import shutil
 import subprocess
+from bs4 import BeautifulSoup
 
 def main():
     if Path("out/").exists():
@@ -78,6 +79,18 @@ def typstToHtml(typst_file):
     out = f"cache/{typst_file.replace(".typ", ".html")}"
     if subprocess.run(["typst", "compile", "--features", "html", "--format", "html", typst_file, out]).returncode != 0:
         print("failed to run typst")
+
+    old_contents = None
+    with open(out, "r") as f:
+        old_contents = f.read()
+    soup = BeautifulSoup(old_contents, "html.parser")
+    # get rid of <!DOCTYPE html>
+    soup.contents[0].decompose()
+    soup.html.unwrap()
+    soup.head.decompose()
+    soup.body.unwrap()
+    with open(out, "w") as f:
+        f.write(str(soup))
     return out
 
 BLOGS = [('blogs/nietzsche_antichrist_57.html', "An Interesting Aphorism from Nietzsche's The Antichrist"),
