@@ -84,13 +84,8 @@ def typstToHtml(typst_file):
     with open(out, "r") as f:
         old_contents = f.read()
     soup = BeautifulSoup(old_contents, "html.parser")
-    # get rid of <!DOCTYPE html>
-    soup.contents[0].decompose()
-    soup.html.unwrap()
-    soup.head.decompose()
-    soup.body.unwrap()
     with open(out, "w") as f:
-        f.write(str(soup))
+        f.write(str(soup.html.body.decode_contents()))
     return out
 
 BLOGS = [('blogs/nietzsche_antichrist_57.html', "An Interesting Aphorism from Nietzsche's The Antichrist"),
