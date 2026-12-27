@@ -57,6 +57,12 @@ button {
 }
 
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
 /* for typst HTML exports */
 [role="doc-biblioref"] {
    vertical-align: super;
